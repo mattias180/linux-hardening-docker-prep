@@ -106,4 +106,5 @@ det tidigare projektet `docs-vault` (BookStack + Vaultwarden), som är orört.
 
 | Version | Datum | Ändringar |
 |---------|-------|-----------|
+| 1.0.1 | 2026-12-12 | Inga funktionsändringar: testmiljöns interna adresser neutraliserade i dokumentationen, exempelanvändare i svarsfilen. Repot offentligt. |
 | 1.0.0 | 2026-12-12 | Första versionen: härdning (minimal/standard/hard) + Docker-värdsförberedelse i ett enda skript. Härdningsmotorn är inbäddad (tidigare `scripts/ubuntu-lockdown.sh`). Inga appar installeras; Portainer CE är valfri. Nytt: `DOCKER-USER`-baslinje för publicerade portar, sysctl-drop-in för Docker, verifiering med 10 kontroller. |

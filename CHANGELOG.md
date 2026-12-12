@@ -4,6 +4,17 @@ Alla viktiga ändringar i det här projektet dokumenteras här.
 Format: [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/), semantisk
 versionshantering.
 
+## [1.0.1] – 2026-12-12
+
+Inga funktionsändringar i skriptet. Repot publicerades som offentligt och
+dokumentationen städades från testmiljöns interna adresser.
+
+### Ändrat
+* `docs/verifiering.md` använder nu dokumentationsadresser (`192.0.2.0/24`) i
+  stället för det interna testnätet, och Proxmox-noden nämns utan värdnamn.
+* `docker-prep.conf.example`: exempelanvändare i stället för en verklig.
+* `SCRIPT_VERSION` 1.0.1.
+
 ## [1.0.0] – 2026-12-12
 
 Första versionen. Projektet ersätter det tidigare `docs-vault`-paketet

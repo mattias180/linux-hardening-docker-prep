@@ -15,7 +15,7 @@ HARDEN_LEVEL=standard
 HOSTNAME_NEW=docker-01
 TZ_NAME=Europe/Stockholm
 LOCALE_NAME=sv_SE.UTF-8
-ADMIN_USER=drifting
+ADMIN_USER=dockeradmin
 SSH_PORT=22
 # Nät som får administrera värden OCH nå publicerade containerportar
 ADMIN_NETS=10.0.0.0/24

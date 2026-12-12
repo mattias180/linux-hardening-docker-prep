@@ -1,14 +1,14 @@
 # Verifiering av 1.0.0
 
 Körd 2026-12-12 på en tillfällig Ubuntu 24.04 LTS-container (LXC, unprivileged,
-`nesting=1,keyctl=1`) på pve3, `192.168.31.172`. Containern skapades enbart för
+`nesting=1,keyctl=1`) på en Proxmox-nod, `192.0.2.20`. Containern skapades enbart för
 testet och förstördes efteråt.
 
 Kommando:
 
 ```bash
 bash /root/lhp.sh --config /root/test.conf --yes
-# test.conf: PROFILE/HARDEN_LEVEL=standard, ADMIN_NETS=192.168.31.0/24,127.0.0.1/32,
+# test.conf: PROFILE/HARDEN_LEVEL=standard, ADMIN_NETS=192.0.2.0/24,127.0.0.1/32,
 #            PORTAINER=ja, PORTAINER_PORT=9443, DOCKER_FW=ja, ADMIN_USER=root
 ```
 
@@ -32,11 +32,11 @@ Resultat: `VÄRDEN ÄR REDO SOM DOCKER-VÄRD`.
 
 ## Brandväggsbaslinjen — A/B-test
 
-| Test | `ADMIN_NETS` | curl från 192.168.31.28 mot `https://192.168.31.172:9443/` | DROP-räknare |
+| Test | `ADMIN_NETS` | curl från 192.0.2.10 mot `https://192.0.2.20:9443/` | DROP-räknare |
 |------|--------------|-------------------------------------------------------------|--------------|
-| Tillåtet | `192.168.31.0/24,127.0.0.1/32` | `307` | 0 |
+| Tillåtet | `192.0.2.0/24,127.0.0.1/32` | `307` | 0 |
 | Stängt | `127.0.0.1/32` | `000` (timeout) | 0 → 6 paket / 360 byte |
-| Återställt | `192.168.31.0/24,127.0.0.1/32` | `307` | – |
+| Återställt | `192.0.2.0/24,127.0.0.1/32` | `307` | – |
 
 Alltså: blockeringen kommer från `DOCKER-USER`-kedjan, inte från ufw.
 

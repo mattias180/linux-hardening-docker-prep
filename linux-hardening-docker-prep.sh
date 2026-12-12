@@ -23,7 +23,7 @@
 # ============================================================================
 set -Eeuo pipefail
 
-SCRIPT_VERSION="1.0.0"
+SCRIPT_VERSION="1.0.1"
 SCRIPT_NAME="linux-hardening-docker-prep"
 ASSUME_YES=0
 DRY_RUN=0
