@@ -1,0 +1,7 @@
+# loggar och tillfälliga filer
+*.log
+*.bak
+*.bak-*
+latest.log
+test-*.conf
+probe*.sh

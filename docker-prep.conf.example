@@ -1,0 +1,43 @@
+# ============================================================================
+#  docker-prep.conf.example — linux-hardening-docker-prep.sh
+#  Alla svar skriptet frågar efter, i filform. Kör utan frågor med:
+#
+#      sudo ./linux-hardening-docker-prep.sh --config docker-prep.conf --yes
+#
+#  Miljövariabler vinner över filen.
+# ============================================================================
+
+# --- profil: standard | hard | minimal ---------------------------------------
+PROFILE=standard
+HARDEN_LEVEL=standard
+
+# --- server och nät ---------------------------------------------------------
+HOSTNAME_NEW=docker-01
+TZ_NAME=Europe/Stockholm
+LOCALE_NAME=sv_SE.UTF-8
+ADMIN_USER=drifting
+SSH_PORT=22
+# Nät som får administrera värden OCH nå publicerade containerportar
+ADMIN_NETS=10.0.0.0/24
+
+# --- härdning ---------------------------------------------------------------
+# ja = lösenordsinloggning tillåten, nej = endast SSH-nyckel
+SSH_PASSWORD_AUTH=ja
+FAIL2BAN=ja
+AUTO_UPDATES=ja
+SWAP_SIZE=2G
+REBOOT_TIME=03:30
+JOURNALD_MAX=500M
+
+# --- docker ------------------------------------------------------------------
+DOCKER_DATA_ROOT=/var/lib/docker
+# ja = installera Portainer CE (enda containern), nej = ingen container alls
+PORTAINER=ja
+PORTAINER_PORT=9443
+PORTAINER_VERSION=2.45.4
+PORTAINER_ADMIN_ONLY=ja
+# ja = DOCKER-USER-baslinje: publicerade portar bara från ADMIN_NETS
+DOCKER_FW=ja
+
+# Sätt till 1 om en befintlig /etc/docker/daemon.json får skrivas över
+# FORCE_DOCKER_DAEMON=0
